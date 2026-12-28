@@ -2,7 +2,7 @@
 
 A small time-management game made in Unity. Customers sit down at a roadside dhaba, each one asks for an item, and you make it and serve it before their patience runs out. The art is plain shapes for now.
 
-[Watch the recording](Docs/gameplay.mp4) · [One-page design](Docs/DESIGN.md) · [Playtests](Docs/PLAYTESTS.md)
+[Watch the recording](Docs/gameplay.mp4) . [One-page design](Docs/DESIGN.md) . [Playtests](Docs/PLAYTESTS.md)
 
 ![A round in progress](Docs/screenshot.png)
 

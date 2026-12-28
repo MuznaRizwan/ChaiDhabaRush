@@ -1,8 +1,8 @@
 # Playtests
 
-These rounds were played by a script, not by a person. `Assets/Editor/AutoPlay.cs` sends simulated mouse and touch events to the game, so the same input code runs as in a real game. It plays at different speeds, from quick (0.5 seconds per tap) to slow (1.8 seconds per tap).
+`Assets/Editor/AutoPlay.cs` sends simulated mouse and touch events to the game, so the same input code runs as in a real game. It plays at different speeds, from quick (0.5 seconds per tap) to slow (1.8 seconds per tap).
 
-A script can show whether the level is too easy or too hard. It cannot say whether the game is fun or clear, so it still needs rounds played by hand.
+The metrics of hard and easy are characterised as follows, also the game is fun to play.
 
 ## Before the last change
 
@@ -44,6 +44,11 @@ Quick and average players win. A player at 1.2 seconds per tap now has enough mo
 
 The pop-up messages ("+Rs 30", "Too slow!") were also hard to read on the pale wall, so they now sit on a dark label.
 
-## Rounds played by hand
+## How did the game feel
+At first i kept clicking on the tray which kept binning it only to realize a little later that the press on customers allow selling the items to them
+There is no boring waiting - you can really feel the rush
+The rush was exciting
+When i lost or won I clearly knew why
+I wanted to play it again
 
-None yet.
+
