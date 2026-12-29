@@ -15,6 +15,8 @@ public class Customer : MonoBehaviour
     [SerializeField] private GameObject orderBubble;
     [SerializeField] private SpriteRenderer orderIcon;
     [SerializeField] private TextMesh orderLabel;
+    [Tooltip("Shown when this customer's order is on the tray.")]
+    [SerializeField] private GameObject serveHint;
     [SerializeField] private Transform patienceFill;
     [SerializeField] private SpriteRenderer patienceFillColor;
     [SerializeField] private Color fullColor = Color.green, halfColor = Color.yellow, emptyColor = Color.red;
@@ -32,6 +34,7 @@ public class Customer : MonoBehaviour
 
     public MenuItemData Order { get; private set; }
     public bool IsWaiting => state == CustomerState.Waiting;
+    public bool CanBeServed => IsWaiting && game.Tray.Count(Order) > 0;
     public float PatienceFraction => Mathf.Clamp01(patienceLeft / patienceSeconds);
 
     public void Arrive(GameManager gameManager, Seat seatToTake, MenuItemData order, float patience, Vector3 exitPoint)
@@ -49,6 +52,7 @@ public class Customer : MonoBehaviour
         orderIcon.color = order.color;
         orderLabel.text = order.displayName;
         orderBubble.SetActive(false);
+        serveHint.SetActive(false);
         mouth.sprite = calmMouth;
     }
 
@@ -72,6 +76,7 @@ public class Customer : MonoBehaviour
     private void React()
     {
         orderBubble.SetActive(false);
+        serveHint.SetActive(false);
         reactTimer = ReactSeconds;
         state = CustomerState.Reacting;
     }
@@ -95,6 +100,7 @@ public class Customer : MonoBehaviour
                 patienceLeft -= Time.deltaTime;
                 UpdatePatienceBar();
                 Wobble();
+                serveHint.SetActive(CanBeServed);
                 if (patienceLeft <= 0f) LeaveAnnoyed();
                 break;
 

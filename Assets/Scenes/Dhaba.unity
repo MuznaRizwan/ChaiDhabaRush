@@ -863,9 +863,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 555fd7fee8011f14c8e25ab327c88bc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tray
+  game: {fileID: 1065732918}
   slots:
   - {fileID: 512073008}
   - {fileID: 506508417}
+  title: {fileID: 1917710272}
+  normalTitleColor: {r: 1, g: 0.95686275, b: 0.8627451, a: 1}
+  serveTitleColor: {r: 1, g: 0.8235294, b: 0.34117648, a: 1}
 --- !u!4 &100908199
 Transform:
   m_ObjectHideFlags: 0
