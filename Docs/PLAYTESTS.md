@@ -45,7 +45,7 @@ Quick and average players win. A player at 1.2 seconds per tap now has enough mo
 The pop-up messages ("+Rs 30", "Too slow!") were also hard to read on the pale wall, so they now sit on a dark label.
 
 ## How did the game feel
-At first i kept clicking on the tray which kept binning it only to realize a little later that the press on customers allow selling the items to them
+After playing it myself I added a hint, because I kept binning items by mistake.
 There is no boring waiting - you can really feel the rush
 The rush was exciting
 When i lost or won I clearly knew why
