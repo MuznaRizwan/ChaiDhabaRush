@@ -11,6 +11,17 @@ Every number that changes how the game plays or feels, and where to change it. C
 | Cook time | 1.5 s | 2.5 s | 4 s | |
 | Price | Rs 20 | Rs 30 | Rs 45 | |
 
+## Each customer type: `Customers/Regular`, `OfficeWorker`, `TruckDriver`
+
+| Number | Regular | Office worker | Truck driver |
+| --- | --- | --- | --- |
+| Patience, compared with the level's patience | x 1 | x 0.7 | x 1.5 |
+| Items ordered at once | 1 | 1 | 2 |
+| Tip, compared with the level's biggest tip | x 1 | x 3 | x 1.5 |
+| Shirt colour | teal | blue | pink |
+
+To make a new type, right-click in `Assets/Data/Customers` and choose Create > Chai Dhaba Rush > Customer Type. Then add it to a level's Customers list.
+
 ## Each level: `Level1`
 
 | Number | Level 1 | Moved |
@@ -19,6 +30,7 @@ Every number that changes how the game plays or feels, and where to change it. C
 | Money target | Rs 600 | |
 | Annoyed customers before you lose | 3 | |
 | Which items are on the menu | all three | |
+| Which customer types come, and how often | 8 regulars to 1 office worker and 1 truck driver | |
 | Customer patience | 16 s | |
 | First customer walks in after | 0.3 s | yes |
 | Time between customers | 3.8 s | |
@@ -68,7 +80,6 @@ These make the drawing and the input work. Changing them would not change the ba
 
 ## Still to come in Task 2
 
-- Customer types, with their own patience, order size and tip
 - A list of levels, so the game knows which one comes next
 
 ## If a number is missing

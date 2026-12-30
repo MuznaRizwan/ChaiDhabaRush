@@ -15,6 +15,12 @@ Earn Rs 600 in 90 seconds. If three customers leave annoyed, you lose.
 3. Tap the station again when it is ready, to put it on your tray. The tray holds two items.
 4. Tap the customer to serve.
 
+| Customer | What is different |
+| --- | --- |
+| Regular | Orders one item and waits a normal time |
+| Office worker | Orders one item, is impatient, and tips up to three times as much |
+| Truck driver | Orders two items, waits longer, and pays when both are served |
+
 Serve quickly for a bigger tip. Tap an item on the tray to bin it. In the last 35 seconds the rush starts and customers come faster. Mouse and touch both work.
 
 ## How to run it
@@ -30,7 +36,8 @@ The numbers that decide how the game plays are in data files (ScriptableObjects)
 | Data file | What you can change |
 | --- | --- |
 | `Chai`, `Samosa`, `Paratha` | Name, picture, colour, cook time and price |
-| `Level1` | Length, money target, menu, customer patience, time between customers, the rush, the biggest tip, and how many annoyed customers lose the level |
+| `Customers/Regular`, `OfficeWorker`, `TruckDriver` | Patience, order size, tip and shirt colour |
+| `Level1` | Length, money target, menu, which customers come and how often, customer patience, time between customers, the rush, the biggest tip, and how many annoyed customers lose the level |
 | `GameFeel` | Things shared by the whole game, such as walking speed, how long customers react, and how long messages stay |
 
 [Every number and its current value](Docs/DESIGNER_NUMBERS.md)
@@ -56,7 +63,8 @@ The scripts hold no stand-in values for these. If a number the game cannot run w
 - `CookingStation` makes one item. `Tray` and `TraySlot` hold finished items.
 - `TapInput` turns a mouse click or a touch into one `OnTap` call on whatever was tapped.
 - `Hud` shows the numbers and the start and result screens.
-- `MenuItemData` and `LevelData` hold the balance numbers. `GameFeelData` holds the numbers shared by every level, like walking speed.
+- `Scoring` works out the tip and what a customer pays.
+- `MenuItemData`, `CustomerTypeData` and `LevelData` hold the balance numbers. `GameFeelData` holds the numbers shared by every level, like walking speed.
 - Each data file lists its own problems, and `GameManager` checks them before the level can start.
 
 ## About the recording

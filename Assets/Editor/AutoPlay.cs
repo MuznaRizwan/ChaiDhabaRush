@@ -167,12 +167,11 @@ public static class AutoPlay
         List<Seat> waiting = game.Seats.Where(s => s.Customer != null && s.Customer.IsWaiting)
             .OrderBy(s => s.Customer.PatienceFraction).ToList();
 
-        Seat canServe = waiting.FirstOrDefault(s => game.Tray.Count(s.Customer.Order) > 0);
+        Seat canServe = waiting.FirstOrDefault(s => s.Customer.CanBeServed);
         if (canServe != null) return canServe;
 
-        foreach (Seat seat in waiting)
+        foreach (MenuItemData order in waiting.SelectMany(s => s.Customer.StillNeeds))
         {
-            MenuItemData order = seat.Customer.Order;
             CookingStation station = game.Stations.First(s => s.Item == order);
             if (station.State == CookingStation.StationState.Idle) return station;
             if (station.State == CookingStation.StationState.Ready)

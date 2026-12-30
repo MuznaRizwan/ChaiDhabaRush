@@ -93,28 +93,42 @@ public class GameManager : MonoBehaviour
         if (freeSeats.Count == 0) return;
 
         Seat seat = freeSeats[Random.Range(0, freeSeats.Count)];
-        MenuItemData order = level.menu[Random.Range(0, level.menu.Length)];
-        float patience = IsRush ? level.rushPatienceSeconds : level.patienceSeconds;
+        CustomerTypeData type = level.PickCustomer();
+        var order = new MenuItemData[type.orderSize];
+        for (int i = 0; i < order.Length; i++) order[i] = level.menu[Random.Range(0, level.menu.Length)];
+        float patience = (IsRush ? level.rushPatienceSeconds : level.patienceSeconds) * type.patienceMultiplier;
         Customer customer = Instantiate(customerPrefab, entrance.position, Quaternion.identity, customerParent);
-        customer.Arrive(this, seat, order, patience, exit.position);
+        customer.Arrive(this, type, seat, order, patience, exit.position);
         nextCustomerTimer = IsRush ? level.rushSecondsBetweenCustomers : level.secondsBetweenCustomers;
     }
 
+    /// <summary>Hands over everything on the tray that this customer still needs. They pay when the order is complete.</summary>
     public void TryServe(Customer customer)
     {
         if (!customer.IsWaiting) return;
 
-        if (!tray.TryTake(customer.Order))
+        if (!customer.CanBeServed)
         {
             customer.Refuse();
             sfx.Wrong();
             return;
         }
 
-        int tip = Mathf.RoundToInt(level.maxTip * customer.PatienceFraction);
-        Money += customer.Order.price + tip;
+        foreach (MenuItemData item in customer.StillNeeds.ToList())
+        {
+            if (tray.TryTake(item)) customer.Receive(item);
+        }
+        if (customer.StillNeeds.Any())
+        {
+            sfx.Tap();
+            return;
+        }
+
+        int tip = Scoring.Tip(level.maxTip, customer.Type.tipMultiplier, customer.PatienceFraction);
+        int pay = Scoring.Pay(customer.Order, tip);
+        Money += pay;
         Served++;
-        ShowMessage($"+Rs {customer.Order.price + tip}", customer.transform.position + Vector3.up * 1.3f, Color.white);
+        ShowMessage($"+Rs {pay}", customer.transform.position + Vector3.up * 1.3f, Color.white);
         customer.LeaveHappy();
         sfx.Serve();
     }
