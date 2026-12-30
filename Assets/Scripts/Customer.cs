@@ -2,11 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-/// <summary>Walks in, sits, waits for their order, then leaves happy or annoyed.</summary>
+/// <summary>Shows one customer: walking, the order bubble, the face. CustomerStateMachine decides the state.</summary>
 public class Customer : MonoBehaviour
 {
-    private enum CustomerState { WalkingIn, Waiting, Reacting, WalkingOut }
-
     [SerializeField] private SpriteRenderer head;
     [SerializeField] private SpriteRenderer body;
     [SerializeField] private SpriteRenderer mouth;
@@ -26,19 +24,17 @@ public class Customer : MonoBehaviour
     private Seat seat;
     private SpriteRenderer[] orderIcons;
     private bool[] received;
-    private CustomerState state;
+    private CustomerStateMachine states;
     private Vector3 exit;
-    private float patienceSeconds;
-    private float patienceLeft;
     private float reactTimer;
     private float wobbleTimer;
 
     public CustomerTypeData Type { get; private set; }
     public MenuItemData[] Order { get; private set; }
     public IEnumerable<MenuItemData> StillNeeds => Order.Where((item, i) => !received[i]);
-    public bool IsWaiting => state == CustomerState.Waiting;
+    public bool IsWaiting => states.State == CustomerState.Waiting;
     public bool CanBeServed => IsWaiting && StillNeeds.Any(item => game.Tray.Count(item) > 0);
-    public float PatienceFraction => Mathf.Clamp01(patienceLeft / patienceSeconds);
+    public float PatienceFraction => states.PatienceFraction;
 
     public void Arrive(GameManager gameManager, CustomerTypeData type, Seat seatToTake, MenuItemData[] order, float patience, Vector3 exitPoint)
     {
@@ -48,9 +44,9 @@ public class Customer : MonoBehaviour
         Type = type;
         Order = order;
         received = new bool[order.Length];
-        patienceSeconds = patienceLeft = patience;
         exit = exitPoint;
-        state = CustomerState.WalkingIn;
+        states = new CustomerStateMachine(patience, type.eatSeconds);
+        states.Changed += ShowState;
 
         body.color = type.shirtColor;
         ShowOrder();
@@ -71,67 +67,89 @@ public class Customer : MonoBehaviour
     /// <summary>A little shake to say "that is not what I asked for".</summary>
     public void Refuse() => wobbleTimer = game.Feel.refuseShakeSeconds;
 
-    public void LeaveHappy()
+    /// <summary>Called when the order is complete and paid for.</summary>
+    public void StartEating() => states.StartEating();
+
+    /// <summary>What to show once, at the moment the state changes.</summary>
+    private void ShowState(CustomerState state)
     {
-        mouth.sprite = happyMouth;
-        React();
+        bool waiting = state == CustomerState.Waiting;
+        orderBubble.SetActive(waiting);
+        tableLabel.gameObject.SetActive(waiting);
+
+        switch (state)
+        {
+            case CustomerState.Waiting:
+                UpdatePatienceBar();
+                UpdateTableLabel();
+                break;
+
+            case CustomerState.Eating:
+                mouth.sprite = happyMouth;
+                break;
+
+            case CustomerState.LeavingHappy:
+                seat.Free();
+                break;
+
+            case CustomerState.LeavingAngry:
+                mouth.sprite = annoyedMouth;
+                head.color = annoyedSkin;
+                reactTimer = game.Feel.reactSeconds;
+                game.CustomerLeftAnnoyed(this);
+                break;
+        }
     }
 
-    private void LeaveAnnoyed()
-    {
-        mouth.sprite = annoyedMouth;
-        head.color = annoyedSkin;
-        React();
-        game.CustomerLeftAnnoyed(this);
-    }
-
-    private void React()
-    {
-        orderBubble.SetActive(false);
-        tableLabel.gameObject.SetActive(false);
-        reactTimer = game.Feel.reactSeconds;
-        state = CustomerState.Reacting;
-    }
-
+    /// <summary>What to do on every frame of each state.</summary>
     private void Update()
     {
         if (!game.IsPlaying) return;
 
-        switch (state)
+        states.Tick(Time.deltaTime);
+        switch (states.State)
         {
-            case CustomerState.WalkingIn:
-                if (WalkTo(seat.transform.position))
-                {
-                    state = CustomerState.Waiting;
-                    orderBubble.SetActive(true);
-                    tableLabel.gameObject.SetActive(true);
-                    UpdatePatienceBar();
-                }
+            case CustomerState.Arriving:
+                if (WalkTo(seat.transform.position)) states.SitDown();
                 break;
 
             case CustomerState.Waiting:
-                patienceLeft -= Time.deltaTime;
                 UpdatePatienceBar();
-                Wobble();
                 UpdateTableLabel();
-                if (patienceLeft <= 0f) LeaveAnnoyed();
+                Wobble();
                 break;
 
-            case CustomerState.Reacting:
-                reactTimer -= Time.deltaTime;
-                float hop = Mathf.Abs(Mathf.Sin(reactTimer / game.Feel.reactSeconds * Mathf.PI * 2f)) * game.Feel.reactHopHeight;
-                transform.position = seat.transform.position + Vector3.up * hop;
-                if (reactTimer <= 0f)
-                {
-                    seat.Free();
-                    state = CustomerState.WalkingOut;
-                }
+            case CustomerState.Eating:
+                Hop();
                 break;
 
-            case CustomerState.WalkingOut:
-                if (WalkTo(exit)) Destroy(gameObject);
+            case CustomerState.LeavingHappy:
+                WalkOut();
+                break;
+
+            case CustomerState.LeavingAngry:
+                if (reactTimer > 0f) ShowAnger();
+                else WalkOut();
                 break;
         }
+    }
+
+    private void ShowAnger()
+    {
+        reactTimer -= Time.deltaTime;
+        Hop();
+        if (reactTimer <= 0f) seat.Free();
+    }
+
+    private void Hop()
+    {
+        float height = Mathf.Abs(Mathf.Sin(Time.time * 10f)) * game.Feel.reactHopHeight;
+        transform.position = seat.transform.position + Vector3.up * height;
+    }
+
+    private void WalkOut()
+    {
+        if (WalkTo(exit)) Destroy(gameObject);
     }
 
     /// <summary>One picture for each item, side by side in the bubble.</summary>

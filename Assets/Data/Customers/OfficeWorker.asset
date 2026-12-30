@@ -17,3 +17,4 @@ MonoBehaviour:
   patienceMultiplier: 0.7
   orderSize: 1
   tipMultiplier: 3
+  eatSeconds: 0.6

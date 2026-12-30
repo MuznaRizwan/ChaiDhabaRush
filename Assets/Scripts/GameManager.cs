@@ -129,7 +129,7 @@ public class GameManager : MonoBehaviour
         Money += pay;
         Served++;
         ShowMessage($"+Rs {pay}", customer.transform.position + Vector3.up * 1.3f, Color.white);
-        customer.LeaveHappy();
+        customer.StartEating();
         sfx.Serve();
     }
 

@@ -36,7 +36,7 @@ The numbers that decide how the game plays are in data files (ScriptableObjects)
 | Data file | What you can change |
 | --- | --- |
 | `Chai`, `Samosa`, `Paratha` | Name, picture, colour, cook time and price |
-| `Customers/Regular`, `OfficeWorker`, `TruckDriver` | Patience, order size, tip and shirt colour |
+| `Customers/Regular`, `OfficeWorker`, `TruckDriver` | Patience, order size, tip, eating time and shirt colour |
 | `Level1` | Length, money target, menu, which customers come and how often, customer patience, time between customers, the rush, the biggest tip, and how many annoyed customers lose the level |
 | `GameFeel` | Things shared by the whole game, such as walking speed, how long customers react, and how long messages stay |
 
@@ -59,7 +59,8 @@ The scripts hold no stand-in values for these. If a number the game cannot run w
 ## How the code fits together
 
 - `GameManager` runs the level: arrivals, money, timer, win and lose.
-- `Customer` walks in, waits with a patience bar, then leaves happy or annoyed. `Seat` is where they sit.
+- `CustomerStateMachine` decides what a customer is doing: arriving, waiting, eating, leaving happy or leaving angry. `ChangeTo` is the only place where the state changes, and it refuses a change that makes no sense, like arriving straight to eating.
+- `Customer` shows that state: walking, the order bubble, the patience bar and the face. `Seat` is where they sit.
 - `CookingStation` makes one item. `Tray` and `TraySlot` hold finished items.
 - `TapInput` turns a mouse click or a touch into one `OnTap` call on whatever was tapped.
 - `Hud` shows the numbers and the start and result screens.

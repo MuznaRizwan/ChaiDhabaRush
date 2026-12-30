@@ -9,8 +9,9 @@ public class GameFeelData : ScriptableObject
     [Header("Customers")]
     [Tooltip("How fast customers walk in and out, in units per second. The play area is 16 units wide.")]
     public float walkSpeed;
-    [Tooltip("How long a customer shows they are happy or annoyed before getting up. The seat stays taken.")]
+    [Tooltip("How long an angry customer shows it before getting up. The seat stays taken.")]
     public float reactSeconds;
+    [Tooltip("The hop while eating or angry.")]
     public float reactHopHeight;
 
     [Header("Customer warnings")]

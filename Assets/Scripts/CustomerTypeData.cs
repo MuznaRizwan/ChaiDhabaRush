@@ -15,6 +15,8 @@ public class CustomerTypeData : ScriptableObject
     public int orderSize;
     [Tooltip("Multiplies the level's biggest tip. 0 never tips.")]
     public float tipMultiplier;
+    [Tooltip("How long they eat before leaving. The seat stays taken.")]
+    public float eatSeconds;
 
     /// <summary>Everything that would break this customer, in words. Empty when the data is fine.</summary>
     public IEnumerable<string> Problems()
@@ -24,5 +26,6 @@ public class CustomerTypeData : ScriptableObject
         if (patienceMultiplier <= 0f) yield return $"{name}: Patience Multiplier must be above 0.";
         if (orderSize <= 0) yield return $"{name}: Order Size must be above 0.";
         if (tipMultiplier < 0f) yield return $"{name}: Tip Multiplier cannot be below 0.";
+        if (eatSeconds <= 0f) yield return $"{name}: Eat Seconds must be above 0.";
     }
 }

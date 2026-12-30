@@ -18,6 +18,7 @@ Every number that changes how the game plays or feels, and where to change it. C
 | Patience, compared with the level's patience | x 1 | x 0.7 | x 1.5 |
 | Items ordered at once | 1 | 1 | 2 |
 | Tip, compared with the level's biggest tip | x 1 | x 3 | x 1.5 |
+| Time spent eating, with the seat still taken | 1 s | 0.6 s | 1.8 s |
 | Shirt colour | teal | blue | pink |
 
 To make a new type, right-click in `Assets/Data/Customers` and choose Create > Chai Dhaba Rush > Customer Type. Then add it to a level's Customers list.
@@ -47,8 +48,8 @@ These are the same in every level.
 | Number | Now | Moved |
 | --- | --- | --- |
 | Customer walking speed | 11 units per second | yes |
-| Time a customer reacts before getting up | 0.6 s | yes |
-| Height of the hop while reacting | 0.2 | yes |
+| Time an angry customer reacts before getting up | 0.6 s | yes |
+| Height of the hop while eating or angry | 0.2 | yes |
 | Mouth turns annoyed below this much patience | 35% | yes |
 | Customer trembles below this much patience | 25% | yes |
 | Size of the tremble | 0.04 | yes |
