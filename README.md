@@ -2,7 +2,7 @@
 
 A small time-management game made in Unity. Customers sit down at a roadside dhaba, each one asks for an item, and you make it and serve it before their patience runs out. The art is plain shapes for now.
 
-[Watch the recording](Docs/gameplay.mp4) . [One-page design](Docs/DESIGN.md) . [Playtests](Docs/PLAYTESTS.md)
+[Watch the recording](Docs/gameplay.mp4) . [One-page design](Docs/DESIGN.md) . [Playtests](Docs/PLAYTESTS.md) . [Designer numbers](Docs/DESIGNER_NUMBERS.md)
 
 ![A round in progress](Docs/screenshot.png)
 
@@ -23,12 +23,26 @@ Serve quickly for a bigger tip. Tap an item on the tray to bin it. In the last 3
 2. Open `Assets/Scenes/Dhaba.unity`.
 3. Press Play.
 
+## Change the game without code
+
+The numbers that decide how the game plays are in data files (ScriptableObjects) in `Assets/Data`. Click one in Unity, change it in the Inspector and press Play.
+
+| Data file | What you can change |
+| --- | --- |
+| `Chai`, `Samosa`, `Paratha` | Name, picture, colour, cook time and price |
+| `Level1` | Length, money target, menu, customer patience, time between customers, the rush, the biggest tip, and how many annoyed customers lose the level |
+| `GameFeel` | Things shared by the whole game, such as walking speed, how long customers react, and how long messages stay |
+
+[Every number and its current value](Docs/DESIGNER_NUMBERS.md)
+
+The scripts hold no stand-in values for these. If a number the game cannot run without is empty, the level does not start, and the Console names the file and the number, for example `Level1: Money Target must be above 0.`
+
 ## Folders
 
 | Folder | What is in it |
 | --- | --- |
 | `Assets/Scripts` | The game code |
-| `Assets/Data` | Menu items, level numbers and game feel, which can be changed without code. [Full list](Docs/DESIGNER_NUMBERS.md) |
+| `Assets/Data` | Menu items, level numbers and game feel, which can be changed without code. |
 | `Assets/Art` | Placeholder shapes |
 | `Assets/Audio` | Placeholder sounds |
 | `Assets/Scenes` | The level |
@@ -43,7 +57,7 @@ Serve quickly for a bigger tip. Tap an item on the tray to bin it. In the last 3
 - `TapInput` turns a mouse click or a touch into one `OnTap` call on whatever was tapped.
 - `Hud` shows the numbers and the start and result screens.
 - `MenuItemData` and `LevelData` hold the balance numbers. `GameFeelData` holds the numbers shared by every level, like walking speed.
-- If a data file is missing something the game cannot run without, the game does not start and the Console says what to fill in.
+- Each data file lists its own problems, and `GameManager` checks them before the level can start.
 
 ## About the recording
 
