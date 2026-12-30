@@ -29,7 +29,7 @@ To make a new type, right-click in `Assets/Data/Customers` and choose Create > C
 | --- | --- | --- |
 | Length of the level | 90 s | |
 | Money target | Rs 600 | |
-| Annoyed customers before you lose | 3 | |
+| Annoyed customers before you lose. The game draws one face at the top for each | 3 | |
 | Which items are on the menu | all three | |
 | Which customer types come, and how often | 8 regulars to 1 office worker and 1 truck driver | |
 | Customer patience | 16 s | |
@@ -68,7 +68,6 @@ These are the same in every level.
 | Tables | 4 | Each table is an object in the scene |
 | Tray places | 2 | Each place is an object in the scene |
 | Stations | 3 | Each station is an object in the scene |
-| Annoyed faces at the top | 3 | A level that allows more than 3 annoyed customers would need more faces |
 
 ## Left in the scripts on purpose
 
@@ -77,6 +76,7 @@ These make the drawing and the input work. Changing them would not change the ba
 - Camera size and screen shape (`FitCamera`)
 - Half a second of ignoring the mouse after a touch, so one tap is not counted twice (`TapInput`)
 - How fast the shake, hop and pulse move, and how the patience bar blends its colours (`Customer`, `CookingStation`)
+- The width of the row of annoyed faces. More than 3 faces shrink to fit it (`Hud`)
 - Size of the label behind a pop-up message, and where messages appear (`FloatingText`, `GameManager`, `CookingStation`, `TraySlot`)
 
 ## Still to come in Task 2

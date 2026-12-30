@@ -63,7 +63,7 @@ The scripts hold no stand-in values for these. If a number the game cannot run w
 - `Customer` shows that state: walking, the order bubble, the patience bar and the face. `Seat` is where they sit.
 - `CookingStation` makes one item. `Tray` and `TraySlot` hold finished items.
 - `TapInput` turns a mouse click or a touch into one `OnTap` call on whatever was tapped.
-- `Hud` shows the numbers and the start and result screens.
+- `Hud` shows the numbers and the start and result screens. It draws one annoyed face for each annoyed customer the level allows.
 - `Scoring` works out the tip and what a customer pays.
 - `MenuItemData`, `CustomerTypeData` and `LevelData` hold the balance numbers. `GameFeelData` holds the numbers shared by every level, like walking speed.
 - Each data file lists its own problems, and `GameManager` checks them before the level can start.

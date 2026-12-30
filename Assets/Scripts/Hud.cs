@@ -1,12 +1,18 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>Shows the money, timer and annoyed count, and the start and result screens.</summary>
 public class Hud : MonoBehaviour
 {
+    // Room for three full-size faces. More than three shrink to fit the same row.
+    private const float FaceSpacing = 0.72f;
+    private const float FaceRowWidth = 3f * FaceSpacing;
+
     [SerializeField] private GameManager game;
     [SerializeField] private TextMesh moneyLabel;
     [SerializeField] private TextMesh timeLabel;
-    [SerializeField] private SpriteRenderer[] annoyedFaces;
+    [Tooltip("Hidden in the scene. It is copied once for each annoyed customer the level allows.")]
+    [SerializeField] private SpriteRenderer faceTemplate;
     [SerializeField] private Color normalText = Color.white, goodText = Color.green, urgentText = Color.red;
     [SerializeField] private Color faceOff = Color.gray, faceOn = Color.red;
     [SerializeField] private GameObject rushBanner;
@@ -20,6 +26,7 @@ public class Hud : MonoBehaviour
     [SerializeField] private TextMesh resultStats;
     [SerializeField] private Color winColor = Color.green, loseColor = Color.red;
 
+    private readonly List<SpriteRenderer> annoyedFaces = new();
     private float bannerTimer;
 
     private void Update()
@@ -32,7 +39,7 @@ public class Hud : MonoBehaviour
         timeLabel.text = $"{seconds / 60}:{seconds % 60:00}";
         timeLabel.color = seconds <= game.Feel.lowTimeSeconds ? urgentText : normalText;
 
-        for (int i = 0; i < annoyedFaces.Length; i++)
+        for (int i = 0; i < annoyedFaces.Count; i++)
         {
             annoyedFaces[i].color = i < game.Annoyed ? faceOn : faceOff;
         }
@@ -44,9 +51,29 @@ public class Hud : MonoBehaviour
     public void ShowStart(LevelData level)
     {
         goalLabel.text = $"Earn Rs {level.moneyTarget} in {level.durationSeconds:0} seconds.\n" +
-                         $"If {level.maxAnnoyed} customers leave annoyed, you lose.";
+                         (level.maxAnnoyed == 1 ? "If 1 customer leaves annoyed, you lose."
+                                                : $"If {level.maxAnnoyed} customers leave annoyed, you lose.");
+        BuildFaces(level.maxAnnoyed);
         startScreen.SetActive(true);
         resultScreen.SetActive(false);
+    }
+
+    /// <summary>Makes one face for each annoyed customer the level allows.</summary>
+    private void BuildFaces(int count)
+    {
+        foreach (SpriteRenderer face in annoyedFaces) Destroy(face.gameObject);
+        annoyedFaces.Clear();
+
+        float spacing = Mathf.Min(FaceSpacing, FaceRowWidth / count);
+        Vector3 first = faceTemplate.transform.localPosition + Vector3.left * ((FaceSpacing - spacing) / 2f);
+        for (int i = 0; i < count; i++)
+        {
+            SpriteRenderer face = Instantiate(faceTemplate, faceTemplate.transform.parent);
+            face.transform.localPosition = first + Vector3.right * (spacing * i);
+            face.transform.localScale *= spacing / FaceSpacing;
+            face.gameObject.SetActive(true);
+            annoyedFaces.Add(face);
+        }
     }
 
     public void ShowGame()
