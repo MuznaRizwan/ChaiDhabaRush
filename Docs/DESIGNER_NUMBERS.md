@@ -47,7 +47,7 @@ These are the same in every level.
 
 | Number | Now | Moved |
 | --- | --- | --- |
-| Customer walking speed | 11 units per second | yes |
+| Customer walking speed | 10 units per second | yes |
 | Time an angry customer reacts before getting up | 0.6 s | yes |
 | Height of the hop while eating or angry | 0.2 | yes |
 | Mouth turns annoyed below this much patience | 35% | yes |
