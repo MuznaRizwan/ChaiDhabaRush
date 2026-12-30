@@ -28,7 +28,7 @@ Serve quickly for a bigger tip. Tap an item on the tray to bin it. In the last 3
 | Folder | What is in it |
 | --- | --- |
 | `Assets/Scripts` | The game code |
-| `Assets/Data` | Menu items and level numbers, which can be changed without code |
+| `Assets/Data` | Menu items, level numbers and game feel, which can be changed without code. [Full list](Docs/DESIGNER_NUMBERS.md) |
 | `Assets/Art` | Placeholder shapes |
 | `Assets/Audio` | Placeholder sounds |
 | `Assets/Scenes` | The level |
@@ -42,7 +42,8 @@ Serve quickly for a bigger tip. Tap an item on the tray to bin it. In the last 3
 - `CookingStation` makes one item. `Tray` and `TraySlot` hold finished items.
 - `TapInput` turns a mouse click or a touch into one `OnTap` call on whatever was tapped.
 - `Hud` shows the numbers and the start and result screens.
-- `MenuItemData` and `LevelData` hold the balance numbers.
+- `MenuItemData` and `LevelData` hold the balance numbers. `GameFeelData` holds the numbers shared by every level, like walking speed.
+- If a data file is missing something the game cannot run without, the game does not start and the Console says what to fill in.
 
 ## About the recording
 
