@@ -20,6 +20,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 196e7ee0b1eaf70419dc42865ce95c5c, type: 2}
   - {fileID: 11400000, guid: d51d16c977232c341a698da7638c8ef3, type: 2}
   patienceSeconds: 16
+  firstCustomerSeconds: 0.3
   secondsBetweenCustomers: 3.8
   lastArrivalSeconds: 6
   rushStartsAt: 35

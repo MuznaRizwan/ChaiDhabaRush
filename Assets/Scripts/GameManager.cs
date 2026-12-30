@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     public enum GameState { NotStarted, Playing, Won, Lost }
 
     [SerializeField] private LevelData level;
+    [SerializeField] private GameFeelData feel;
     [SerializeField] private Seat[] seats;
     [SerializeField] private CookingStation[] stations;
     [SerializeField] private Tray tray;
@@ -20,10 +21,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Sfx sfx;
 
     private float nextCustomerTimer;
+    private bool dataIsFine;
 
     public GameState State { get; private set; }
     public bool IsPlaying => State == GameState.Playing;
     public LevelData Level => level;
+    public GameFeelData Feel => feel;
     public Seat[] Seats => seats;
     public CookingStation[] Stations => stations;
     public Tray Tray => tray;
@@ -36,6 +39,10 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        List<string> problems = level.Problems().Concat(feel.Problems()).ToList();
+        foreach (string problem in problems) Debug.LogError(problem);
+        dataIsFine = problems.Count == 0;
+
         TimeLeft = level.durationSeconds;
         tray.Clear();
         hud.ShowStart(level);
@@ -44,6 +51,8 @@ public class GameManager : MonoBehaviour
     /// <summary>Called by the Start and Play again buttons.</summary>
     public void StartLevel()
     {
+        if (!dataIsFine) return; // Start has already said what is wrong.
+
         foreach (Transform child in customerParent) Destroy(child.gameObject);
         foreach (Seat seat in seats) seat.Free();
         foreach (CookingStation station in stations) station.ResetStation();
@@ -52,7 +61,7 @@ public class GameManager : MonoBehaviour
         TimeLeft = level.durationSeconds;
         Money = Served = Annoyed = 0;
         IsRush = false;
-        nextCustomerTimer = 0.3f;
+        nextCustomerTimer = level.firstCustomerSeconds;
         State = GameState.Playing;
         hud.ShowGame();
         sfx.Tap();
@@ -120,7 +129,7 @@ public class GameManager : MonoBehaviour
 
     public void ShowMessage(string message, Vector3 position, Color color)
     {
-        Instantiate(floatingTextPrefab, position, Quaternion.identity).Show(message, color);
+        Instantiate(floatingTextPrefab, position, Quaternion.identity).Show(message, color, feel);
     }
 
     private void EndLevel(bool won)

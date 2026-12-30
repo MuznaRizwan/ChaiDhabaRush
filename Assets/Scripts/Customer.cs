@@ -5,9 +5,6 @@ public class Customer : MonoBehaviour
 {
     private enum CustomerState { WalkingIn, Waiting, Reacting, WalkingOut }
 
-    private const float WalkSpeed = 11f;
-    private const float ReactSeconds = 0.6f;
-
     [SerializeField] private SpriteRenderer head;
     [SerializeField] private SpriteRenderer body;
     [SerializeField] private SpriteRenderer mouth;
@@ -57,7 +54,7 @@ public class Customer : MonoBehaviour
     }
 
     /// <summary>A little shake to say "that is not what I asked for".</summary>
-    public void Refuse() => wobbleTimer = 0.35f;
+    public void Refuse() => wobbleTimer = game.Feel.refuseShakeSeconds;
 
     public void LeaveHappy()
     {
@@ -77,7 +74,7 @@ public class Customer : MonoBehaviour
     {
         orderBubble.SetActive(false);
         serveHint.SetActive(false);
-        reactTimer = ReactSeconds;
+        reactTimer = game.Feel.reactSeconds;
         state = CustomerState.Reacting;
     }
 
@@ -106,7 +103,7 @@ public class Customer : MonoBehaviour
 
             case CustomerState.Reacting:
                 reactTimer -= Time.deltaTime;
-                float hop = Mathf.Abs(Mathf.Sin(reactTimer / ReactSeconds * Mathf.PI * 2f)) * 0.2f;
+                float hop = Mathf.Abs(Mathf.Sin(reactTimer / game.Feel.reactSeconds * Mathf.PI * 2f)) * game.Feel.reactHopHeight;
                 transform.position = seat.transform.position + Vector3.up * hop;
                 if (reactTimer <= 0f)
                 {
@@ -123,7 +120,7 @@ public class Customer : MonoBehaviour
 
     private bool WalkTo(Vector3 target)
     {
-        transform.position = Vector3.MoveTowards(transform.position, target, WalkSpeed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, target, game.Feel.walkSpeed * Time.deltaTime);
         return transform.position == target;
     }
 
@@ -131,7 +128,8 @@ public class Customer : MonoBehaviour
     {
         wobbleTimer = Mathf.Max(0f, wobbleTimer - Time.deltaTime);
         // Shake when refused, and tremble a little when patience is almost gone.
-        float strength = wobbleTimer > 0f ? 0.12f : PatienceFraction < 0.25f ? 0.04f : 0f;
+        float strength = wobbleTimer > 0f ? game.Feel.refuseShakeSize
+            : PatienceFraction < game.Feel.trembleBelow ? game.Feel.trembleSize : 0f;
         transform.position = seat.transform.position + Vector3.right * (Mathf.Sin(Time.time * 45f) * strength);
     }
 
@@ -142,6 +140,6 @@ public class Customer : MonoBehaviour
         patienceFillColor.color = left > 0.5f
             ? Color.Lerp(halfColor, fullColor, (left - 0.5f) * 2f)
             : Color.Lerp(emptyColor, halfColor, left * 2f);
-        mouth.sprite = left < 0.35f ? annoyedMouth : calmMouth;
+        mouth.sprite = left < game.Feel.annoyedFaceBelow ? annoyedMouth : calmMouth;
     }
 }

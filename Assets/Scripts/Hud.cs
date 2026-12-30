@@ -3,8 +3,6 @@ using UnityEngine;
 /// <summary>Shows the money, timer and annoyed count, and the start and result screens.</summary>
 public class Hud : MonoBehaviour
 {
-    private const float BannerSeconds = 2f;
-
     [SerializeField] private GameManager game;
     [SerializeField] private TextMesh moneyLabel;
     [SerializeField] private TextMesh timeLabel;
@@ -32,7 +30,7 @@ public class Hud : MonoBehaviour
 
         int seconds = Mathf.CeilToInt(game.TimeLeft);
         timeLabel.text = $"{seconds / 60}:{seconds % 60:00}";
-        timeLabel.color = seconds <= 10 ? urgentText : normalText;
+        timeLabel.color = seconds <= game.Feel.lowTimeSeconds ? urgentText : normalText;
 
         for (int i = 0; i < annoyedFaces.Length; i++)
         {
@@ -58,7 +56,7 @@ public class Hud : MonoBehaviour
         resultScreen.SetActive(false);
     }
 
-    public void ShowRushBanner() => bannerTimer = BannerSeconds;
+    public void ShowRushBanner() => bannerTimer = game.Feel.rushBannerSeconds;
 
     public void ShowResult(GameManager result)
     {

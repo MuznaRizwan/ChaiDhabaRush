@@ -5293,6 +5293,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   level: {fileID: 11400000, guid: 257ae1e3af8328c4bbeb78954b402f6b, type: 2}
+  feel: {fileID: 11400000, guid: 30872c4f64d34d39a47c03d981535907, type: 2}
   seats:
   - {fileID: 295325748}
   - {fileID: 557446889}

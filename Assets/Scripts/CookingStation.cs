@@ -78,7 +78,7 @@ public class CookingStation : MonoBehaviour, ITappable
         else if (State == StationState.Ready)
         {
             // A small pulse so a finished item is easy to notice.
-            icon.transform.localScale = iconScale * (1f + 0.1f * Mathf.Sin(Time.time * 9f));
+            icon.transform.localScale = iconScale * (1f + game.Feel.readyPulseSize * Mathf.Sin(Time.time * 9f));
         }
     }
 
