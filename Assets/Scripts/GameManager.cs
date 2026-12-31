@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
 {
     public enum GameState { NotStarted, Playing, Won, Lost }
 
-    [SerializeField] private LevelData level;
+    [SerializeField] private LevelListData levelList;
     [SerializeField] private GameFeelData feel;
     [SerializeField] private Seat[] seats;
     [SerializeField] private CookingStation[] stations;
@@ -20,12 +20,17 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Hud hud;
     [SerializeField] private Sfx sfx;
 
+    private LevelData level;
     private float nextCustomerTimer;
     private bool dataIsFine;
 
     public GameState State { get; private set; }
     public bool IsPlaying => State == GameState.Playing;
     public LevelData Level => level;
+    /// <summary>Counted from 1, as the player sees it.</summary>
+    public int LevelNumber { get; private set; }
+    public int LevelCount => levelList.levels.Length;
+    public bool IsLastLevel => LevelNumber == LevelCount;
     public GameFeelData Feel => feel;
     public Seat[] Seats => seats;
     public CookingStation[] Stations => stations;
@@ -39,20 +44,66 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        List<string> problems = level.Problems().Concat(feel.Problems()).ToList();
+        List<string> problems = levelList.Problems().ToList();
+        foreach (string problem in problems) Debug.LogError(problem);
+        if (problems.Count == 0) ShowLevel(1);
+        else hud.enabled = false;
+    }
+
+    /// <summary>Called by the arrows on the start screen. After the last level comes the first.</summary>
+    public void ShowNextLevel() => ShowLevel(IsLastLevel ? 1 : LevelNumber + 1);
+
+    public void ShowPreviousLevel() => ShowLevel(LevelNumber == 1 ? LevelCount : LevelNumber - 1);
+
+    /// <summary>Called by the Levels button on the result screen.</summary>
+    public void ShowSameLevel() => ShowLevel(LevelNumber);
+
+    /// <summary>Called by the main button on the result screen: go on after a win, try again after a loss.</summary>
+    public void ContinueAfterResult()
+    {
+        if (State == GameState.Won) ShowNextLevel();
+        else StartLevel();
+    }
+
+    /// <summary>Gets a level ready and shows its goal. The clock starts with StartLevel.</summary>
+    private void ShowLevel(int number)
+    {
+        LevelNumber = number;
+        level = levelList.levels[number - 1];
+        State = GameState.NotStarted;
+
+        List<string> problems = FindProblems();
         foreach (string problem in problems) Debug.LogError(problem);
         dataIsFine = problems.Count == 0;
 
-        TimeLeft = level.durationSeconds;
-        tray.Clear();
-        hud.ShowStart(level);
+        // A station is only there when the level sells what it makes.
+        foreach (CookingStation station in stations) station.gameObject.SetActive(level.menu.Contains(station.Item));
+        ResetLevel();
+        hud.ShowStart(this);
+        sfx.Tap();
     }
 
-    /// <summary>Called by the Start and Play again buttons.</summary>
+    private List<string> FindProblems()
+    {
+        List<string> problems = level.Problems().Concat(feel.Problems()).ToList();
+        if (problems.Count > 0) return problems;
+        return level.menu.Where(item => stations.All(station => station.Item != item))
+            .Select(item => $"{level.name}: no station in the scene makes {item.name}.").ToList();
+    }
+
+    /// <summary>Called by the Start button.</summary>
     public void StartLevel()
     {
-        if (!dataIsFine) return; // Start has already said what is wrong.
+        if (!dataIsFine) return; // ShowLevel has already said what is wrong.
 
+        ResetLevel();
+        State = GameState.Playing;
+        hud.ShowGame();
+        sfx.Tap();
+    }
+
+    private void ResetLevel()
+    {
         foreach (Transform child in customerParent) Destroy(child.gameObject);
         foreach (Seat seat in seats) seat.Free();
         foreach (CookingStation station in stations) station.ResetStation();
@@ -62,9 +113,6 @@ public class GameManager : MonoBehaviour
         Money = Served = Annoyed = 0;
         IsRush = false;
         nextCustomerTimer = level.firstCustomerSeconds;
-        State = GameState.Playing;
-        hud.ShowGame();
-        sfx.Tap();
     }
 
     private void Update()
@@ -72,7 +120,7 @@ public class GameManager : MonoBehaviour
         if (!IsPlaying) return;
 
         TimeLeft = Mathf.Max(0f, TimeLeft - Time.deltaTime);
-        if (!IsRush && TimeLeft <= level.rushStartsAt) StartRush();
+        if (!IsRush && level.rushStartsAt > 0f && TimeLeft <= level.rushStartsAt) StartRush();
         if (TimeLeft > level.lastArrivalSeconds) UpdateArrivals();
         if (TimeLeft <= 0f) EndLevel(Money >= level.moneyTarget);
     }

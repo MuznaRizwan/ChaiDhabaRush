@@ -9,6 +9,7 @@ public class Hud : MonoBehaviour
     private const float FaceRowWidth = 3f * FaceSpacing;
 
     [SerializeField] private GameManager game;
+    [SerializeField] private TextMesh levelLabel;
     [SerializeField] private TextMesh moneyLabel;
     [SerializeField] private TextMesh timeLabel;
     [Tooltip("Hidden in the scene. It is copied once for each annoyed customer the level allows.")]
@@ -24,6 +25,7 @@ public class Hud : MonoBehaviour
     [SerializeField] private TextMesh resultTitle;
     [SerializeField] private TextMesh resultReason;
     [SerializeField] private TextMesh resultStats;
+    [SerializeField] private TextMesh continueLabel;
     [SerializeField] private Color winColor = Color.green, loseColor = Color.red;
 
     private readonly List<SpriteRenderer> annoyedFaces = new();
@@ -48,9 +50,12 @@ public class Hud : MonoBehaviour
         rushBanner.SetActive(bannerTimer > 0f && game.IsPlaying);
     }
 
-    public void ShowStart(LevelData level)
+    public void ShowStart(GameManager current)
     {
-        goalLabel.text = $"Earn Rs {level.moneyTarget} in {level.durationSeconds:0} seconds.\n" +
+        LevelData level = current.Level;
+        levelLabel.text = $"Level {current.LevelNumber}";
+        goalLabel.text = $"Level {current.LevelNumber} of {current.LevelCount}\n" +
+                         $"Earn Rs {level.moneyTarget} in {level.durationSeconds:0} seconds.\n" +
                          (level.maxAnnoyed == 1 ? "If 1 customer leaves annoyed, you lose."
                                                 : $"If {level.maxAnnoyed} customers leave annoyed, you lose.");
         BuildFaces(level.maxAnnoyed);
@@ -92,10 +97,11 @@ public class Hud : MonoBehaviour
 
         resultTitle.text = won ? "You win!" : "You lose";
         resultTitle.color = won ? winColor : loseColor;
-        if (won) resultReason.text = "The dhaba made its money today.";
+        if (won) resultReason.text = result.IsLastLevel ? "That was the last level. Well done!" : "The dhaba made its money today.";
         else if (result.Annoyed >= result.Level.maxAnnoyed) resultReason.text = "Too many customers left annoyed.";
         else resultReason.text = $"Time is up, Rs {target - result.Money} short.";
         resultStats.text = $"Money: Rs {result.Money} / {target}\nServed: {result.Served}\nLeft annoyed: {result.Annoyed}";
+        continueLabel.text = !won ? "Try again" : result.IsLastLevel ? "Back to level 1" : "Next level";
         resultScreen.SetActive(true);
     }
 }

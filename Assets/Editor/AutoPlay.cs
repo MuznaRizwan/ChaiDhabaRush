@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 
 /// <summary>
-/// Plays the level by itself, for checking the balance and making the recording.
+/// Plays the levels by itself, in order and at five speeds, for checking the balance and making the recording.
 /// It sends real mouse and touch events, so the game's own input code is tested too.
 /// Editor only: it is not part of the game build.
 /// </summary>
@@ -22,17 +22,13 @@ public static class AutoPlay
     {
         public string Input;
         public float SecondsPerTap;
-        public Plan(string input, float secondsPerTap) { Input = input; SecondsPerTap = secondsPerTap; }
+        public int Level;
+        public Plan(string input, float secondsPerTap, int level) { Input = input; SecondsPerTap = secondsPerTap; Level = level; }
     }
 
-    // Quick, average and slow players, half with the mouse and half with touch.
-    private static readonly Plan[] TenPlays =
-    {
-        new Plan("mouse", 0.5f), new Plan("touch", 0.5f), new Plan("mouse", 0.7f), new Plan("touch", 0.7f),
-        new Plan("mouse", 0.9f), new Plan("touch", 0.9f), new Plan("mouse", 1.2f), new Plan("touch", 1.2f),
-        new Plan("mouse", 1.8f), new Plan("touch", 1.8f)
-    };
-    private static readonly Plan[] RecordingPlays = { new Plan("mouse", 3.2f), new Plan("mouse", 0.75f) };
+    // Quick to slow players. Mouse and touch take turns.
+    private static readonly float[] Speeds = { 0.5f, 0.7f, 0.9f, 1.2f, 1.8f };
+    private static readonly Plan[] RecordingPlays = { new Plan("mouse", 3.2f, 1), new Plan("mouse", 0.75f, 1) };
 
     private static GameManager game;
     private static Camera cam;
@@ -55,8 +51,8 @@ public static class AutoPlay
         if (SessionState.GetString(ModeKey, "") != "") EditorApplication.update += Tick;
     }
 
-    [MenuItem("Chai Dhaba Rush/Auto-play ten rounds")]
-    public static void TenRounds() => Begin("ten");
+    [MenuItem("Chai Dhaba Rush/Auto-play every level")]
+    public static void EveryLevel() => Begin("levels");
 
     [MenuItem("Chai Dhaba Rush/Make recording frames")]
     public static void Record() => Begin("record");
@@ -85,7 +81,7 @@ public static class AutoPlay
         if (game == null) return;
 
         recording = SessionState.GetString(ModeKey, "") == "record";
-        plans = recording ? RecordingPlays : TenPlays;
+        plans = recording ? RecordingPlays : AllLevels();
         Time.captureFramerate = 30;
         Random.InitState(recording ? 7 : 2026);
         InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
@@ -97,7 +93,7 @@ public static class AutoPlay
         screen = new RenderTexture(1280, 720, 24) { antiAliasing = 4 };
         cam.targetTexture = screen;
         pointer = target = new Vector2(640, 200);
-        report = new List<string> { "run,input,seconds_per_tap,result,money,served,annoyed,taps,seconds_played,seconds_with_nothing_to_do" };
+        report = new List<string> { "level,input,seconds_per_tap,result,money,served,annoyed,taps,seconds_played,seconds_with_nothing_to_do" };
         wait = 1.5f;
 
         if (recording)
@@ -162,7 +158,7 @@ public static class AutoPlay
     /// <summary>What a sensible player would tap next, or null when there is nothing useful to do.</summary>
     private static Component NextTarget()
     {
-        if (!game.IsPlaying) return Object.FindAnyObjectByType<TapButton>();
+        if (!game.IsPlaying) return NextButton();
 
         List<Seat> waiting = game.Seats.Where(s => s.Customer != null && s.Customer.IsWaiting)
             .OrderBy(s => s.Customer.PatienceFraction).ToList();
@@ -181,6 +177,24 @@ public static class AutoPlay
         }
         return null;
     }
+
+    /// <summary>Goes to the planned level the way a player would, with the buttons on the screen.</summary>
+    private static Component NextButton()
+    {
+        if (game.State == GameManager.GameState.NotStarted)
+        {
+            return Button(game.LevelNumber == plans[run].Level ? "StartButton" : "NextButton");
+        }
+        int afterContinue = game.State == GameManager.GameState.Lost ? game.LevelNumber : game.LevelNumber % game.LevelCount + 1;
+        bool continueIsRight = run + 1 < plans.Length && plans[run + 1].Level == afterContinue;
+        return Button(continueIsRight ? "ContinueButton" : "LevelsButton");
+    }
+
+    private static Component Button(string name) => Object.FindObjectsByType<TapButton>().First(b => b.name == name);
+
+    private static Plan[] AllLevels() =>
+        Speeds.SelectMany((speed, s) => Enumerable.Range(1, game.LevelCount)
+            .Select(level => new Plan((s + level) % 2 == 0 ? "mouse" : "touch", speed, level))).ToArray();
 
     private static Vector2 ScreenPoint(Component target)
     {
@@ -209,7 +223,7 @@ public static class AutoPlay
     private static void WriteRun()
     {
         Plan plan = plans[run];
-        report.Add($"{run + 1},{plan.Input},{plan.SecondsPerTap},{game.State},{game.Money},{game.Served},{game.Annoyed}," +
+        report.Add($"{game.LevelNumber},{plan.Input},{plan.SecondsPerTap},{game.State},{game.Money},{game.Served},{game.Annoyed}," +
                    $"{taps},{game.Level.durationSeconds - game.TimeLeft:0},{idle:0}");
         taps = 0;
         idle = 0f;
@@ -219,7 +233,7 @@ public static class AutoPlay
     private static void Finish()
     {
         Directory.CreateDirectory("Recordings");
-        File.WriteAllLines(recording ? "Recordings/recorded-plays.csv" : "Recordings/ten-plays.csv", report);
+        File.WriteAllLines(recording ? "Recordings/recorded-plays.csv" : "Recordings/level-plays.csv", report);
         Debug.Log("AUTOPLAY DONE\n" + string.Join("\n", report));
         if (recording)
         {

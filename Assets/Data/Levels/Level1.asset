@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a09726e526a457049bb454b7d7d11e17, type: 3}
+  m_Name: Level1
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  durationSeconds: 60
+  moneyTarget: 200
+  maxAnnoyed: 5
+  menu:
+  - {fileID: 11400000, guid: a40ccb01ebd128c4aa79b301d4171ad1, type: 2}
+  - {fileID: 11400000, guid: 196e7ee0b1eaf70419dc42865ce95c5c, type: 2}
+  customers:
+  - type: {fileID: 11400000, guid: 955481a62a864c939dd6014f06dc19a3, type: 2}
+    share: 10
+  patienceSeconds: 22
+  firstCustomerSeconds: 0.3
+  secondsBetweenCustomers: 5
+  lastArrivalSeconds: 6
+  rushStartsAt: 0
+  rushPatienceSeconds: 0
+  rushSecondsBetweenCustomers: 0
+  maxTip: 10

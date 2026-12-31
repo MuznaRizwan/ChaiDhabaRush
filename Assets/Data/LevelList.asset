@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909345de23a8490d9343d970bf9d196d, type: 3}
+  m_Name: LevelList
+  m_EditorClassIdentifier: Assembly-CSharp::LevelListData
+  levels:
+  - {fileID: 11400000, guid: 257ae1e3af8328c4bbeb78954b402f6b, type: 2}
+  - {fileID: 11400000, guid: 2c3b594daf774fbfbc20d13f124d22f7, type: 2}
+  - {fileID: 11400000, guid: d118606994f9455f94520f8b09045461, type: 2}
+  - {fileID: 11400000, guid: fcbe7324adf9433b8146779193eed7c0, type: 2}
+  - {fileID: 11400000, guid: 8cc105fce69547889f8c246aa5919e33, type: 2}
+  - {fileID: 11400000, guid: 1f5c2c05ed6642dea851624c1ad97b12, type: 2}
+  - {fileID: 11400000, guid: 31f6d18dabec41a2883bfdd138453960, type: 2}
+  - {fileID: 11400000, guid: 419875cd2ca34f5a96bed9e2eb5ad989, type: 2}
+  - {fileID: 11400000, guid: 56218a964e704501a13af99a1aaff15e, type: 2}
+  - {fileID: 11400000, guid: 5a025ff95d5244d0901b048a7afdf406, type: 2}

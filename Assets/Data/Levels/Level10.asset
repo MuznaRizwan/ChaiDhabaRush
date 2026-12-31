@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a09726e526a457049bb454b7d7d11e17, type: 3}
-  m_Name: Level1
+  m_Name: Level10
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  durationSeconds: 90
-  moneyTarget: 600
+  durationSeconds: 120
+  moneyTarget: 1250
   maxAnnoyed: 3
   menu:
   - {fileID: 11400000, guid: a40ccb01ebd128c4aa79b301d4171ad1, type: 2}
@@ -21,16 +21,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d51d16c977232c341a698da7638c8ef3, type: 2}
   customers:
   - type: {fileID: 11400000, guid: 955481a62a864c939dd6014f06dc19a3, type: 2}
-    share: 8
+    share: 4
   - type: {fileID: 11400000, guid: cad85cc8424f4c14bfd0d0554fe55418, type: 2}
-    share: 1
+    share: 3
   - type: {fileID: 11400000, guid: 61dddb7253be40fb9a96432d6b7bff3d, type: 2}
-    share: 1
+    share: 3
   patienceSeconds: 16
   firstCustomerSeconds: 0.3
-  secondsBetweenCustomers: 3.8
+  secondsBetweenCustomers: 3.6
   lastArrivalSeconds: 6
-  rushStartsAt: 35
-  rushPatienceSeconds: 12
-  rushSecondsBetweenCustomers: 2.2
+  rushStartsAt: 50
+  rushPatienceSeconds: 12.5
+  rushSecondsBetweenCustomers: 2.4
   maxTip: 10

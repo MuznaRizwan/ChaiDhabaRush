@@ -32,7 +32,7 @@ public class LevelData : ScriptableObject
     public float lastArrivalSeconds;
 
     [Header("Rush")]
-    [Tooltip("The rush begins when this many seconds are left.")]
+    [Tooltip("The rush begins when this many seconds are left. 0 means this level has no rush.")]
     public float rushStartsAt;
     public float rushPatienceSeconds;
     public float rushSecondsBetweenCustomers;
