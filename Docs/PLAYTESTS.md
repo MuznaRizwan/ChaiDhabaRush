@@ -51,4 +51,16 @@ The rush was exciting
 When i lost or won I clearly knew why
 I wanted to play it again
 
+## Task 2: the ten levels played by hand
 
+Level 10 was lost several times on the way:
+
+| Try | Result | Money, target Rs 1250 |
+| --- | --- | --- |
+| 1 | Lost, three customers left angry | Rs 840 |
+| 2 | Lost | Rs 993 |
+| 3 | Lost | Rs 1036 |
+
+During these tries the rush in level 10 was made a little gentler: 45 seconds instead of 50, a customer every 2.5 seconds instead of 2.4, and 13 seconds of patience instead of 12.5.
+
+After that, all ten levels were won. The three customer types felt different from each other.
