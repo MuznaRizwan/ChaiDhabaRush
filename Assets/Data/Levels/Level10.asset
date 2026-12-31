@@ -30,7 +30,7 @@ MonoBehaviour:
   firstCustomerSeconds: 0.3
   secondsBetweenCustomers: 3.6
   lastArrivalSeconds: 6
-  rushStartsAt: 50
-  rushPatienceSeconds: 12.5
-  rushSecondsBetweenCustomers: 2.4
+  rushStartsAt: 45
+  rushPatienceSeconds: 13
+  rushSecondsBetweenCustomers: 2.5
   maxTip: 10

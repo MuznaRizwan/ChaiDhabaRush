@@ -36,7 +36,7 @@ Serve quickly for a bigger tip. Tap an item on the tray to bin it. From level 3 
 | 7 | 27 | 17 s | Rs 820 | 3 | 6 / 2 / 2 | 100 s | last 35 s |
 | 8 | 29 | 17 s | Rs 950 | 3 | 5 / 2 / 3 | 100 s | last 40 s |
 | 9 | 33 | 16 s | Rs 1100 | 3 | 4 / 3 / 3 | 110 s | last 45 s |
-| 10 | 38 | 16 s | Rs 1250 | 3 | 4 / 3 / 3 | 120 s | last 50 s |
+| 10 | 37 | 16 s | Rs 1250 | 3 | 4 / 3 / 3 | 120 s | last 45 s |
 
 "Customers" is the most that can come. Fewer arrive when the tables are full. Patience is for a regular before the rush. The target score is the money to earn.
 

@@ -36,7 +36,7 @@ To make a new type, right-click in `Assets/Data/Customers` and choose Create > C
 | 7 | 27 | 17 s | Rs 820 | 3 | 6 / 2 / 2 | 100 s | last 35 s |
 | 8 | 29 | 17 s | Rs 950 | 3 | 5 / 2 / 3 | 100 s | last 40 s |
 | 9 | 33 | 16 s | Rs 1100 | 3 | 4 / 3 / 3 | 110 s | last 45 s |
-| 10 | 38 | 16 s | Rs 1250 | 3 | 4 / 3 / 3 | 120 s | last 50 s |
+| 10 | 37 | 16 s | Rs 1250 | 3 | 4 / 3 / 3 | 120 s | last 45 s |
 
 | Level | Time between customers | Time between customers in the rush | Patience in the rush | Menu |
 | --- | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ To make a new type, right-click in `Assets/Data/Customers` and choose Create > C
 | 7 | 4 s | 2.7 s | 13.5 s | chai, samosa, paratha |
 | 8 | 3.8 s | 2.6 s | 13 s | chai, samosa, paratha |
 | 9 | 3.7 s | 2.5 s | 13 s | chai, samosa, paratha |
-| 10 | 3.6 s | 2.4 s | 12.5 s | chai, samosa, paratha |
+| 10 | 3.6 s | 2.5 s | 13 s | chai, samosa, paratha |
 
 These are also in each level file, but have the same value in all ten for now:
 
