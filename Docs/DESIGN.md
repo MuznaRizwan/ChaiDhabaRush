@@ -20,7 +20,7 @@ One tap does everything, by mouse or finger: a station to make or take, a custom
 - **Win:** time ends and you have the target or more, from Rs 200 in level 1 to Rs 1250 in level 10.
 - **Lose:** too many customers leave annoyed (5 at first, 3 from level 6), or time ends and you are short.
 - **Rush:** from level 3, customers come faster and wait less at the end of the level.
-- **Difficulty:** levels 1 to 5 each add one new thing. Levels 6 to 10 add customers and take away patience.
+- **Difficulty:** levels 1 to 5 each add one new thing. Levels 6 to 10 add customers and take away patience. Level 11 is an extra where every customer orders two items.
 
 **Art direction:** plain shapes for now, a glass for chai, a triangle for samosa, a square for paratha. Warm, dusty colours with truck-art teal, marigold and pink on top. Later art keeps these shapes and colours, so items stay easy to tell apart.
 

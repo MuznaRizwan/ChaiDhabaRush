@@ -23,7 +23,7 @@ Every number that changes how the game plays or feels, and where to change it. C
 
 To make a new type, right-click in `Assets/Data/Customers` and choose Create > Chai Dhaba Rush > Customer Type. Then add it to a level's Customers list.
 
-## Each level: `Levels/Level1` to `Level10`
+## Each level: `Levels/Level1` to `Level11`
 
 | Level | Customers | Patience | Target score | Annoyed limit | Regulars / office workers / truck drivers in 10 | Length | Rush |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -37,6 +37,7 @@ To make a new type, right-click in `Assets/Data/Customers` and choose Create > C
 | 8 | 29 | 17 s | Rs 950 | 3 | 5 / 2 / 3 | 100 s | last 40 s |
 | 9 | 33 | 16 s | Rs 1100 | 3 | 4 / 3 / 3 | 110 s | last 45 s |
 | 10 | 37 | 16 s | Rs 1250 | 3 | 4 / 3 / 3 | 120 s | last 45 s |
+| 11 (extra) | 21 | 14 s | Rs 1050 | 3 | 0 / 0 / 10 | 100 s | last 40 s |
 
 | Level | Time between customers | Time between customers in the rush | Patience in the rush | Menu |
 | --- | --- | --- | --- | --- |
@@ -50,8 +51,9 @@ To make a new type, right-click in `Assets/Data/Customers` and choose Create > C
 | 8 | 3.8 s | 2.6 s | 13 s | chai, samosa, paratha |
 | 9 | 3.7 s | 2.5 s | 13 s | chai, samosa, paratha |
 | 10 | 3.6 s | 2.5 s | 13 s | chai, samosa, paratha |
+| 11 (extra) | 5 s | 4 s | 11 s | chai, samosa, paratha |
 
-These are also in each level file, but have the same value in all ten for now:
+These are also in each level file, but have the same value in all of them for now:
 
 | Number | Now | Moved |
 | --- | --- | --- |

@@ -8,7 +8,7 @@ A small time-management game made in Unity. Customers sit down at a roadside dha
 
 ## How to play
 
-There are ten levels. Each one gives you a money target and a time limit, and you lose if too many customers leave annoyed. Use the arrows on the start screen to pick any level.
+There are ten levels and one extra. Each one gives you a money target and a time limit, and you lose if too many customers leave annoyed. Use the arrows on the start screen to pick any level.
 
 1. See what a customer wants.
 2. Tap that station to make it.
@@ -38,6 +38,12 @@ Serve quickly for a bigger tip. Tap an item on the tray to bin it. From level 3 
 | 9 | 33 | 16 s | Rs 1100 | 3 | 4 / 3 / 3 | 110 s | last 45 s |
 | 10 | 37 | 16 s | Rs 1250 | 3 | 4 / 3 / 3 | 120 s | last 45 s |
 
+Level 11 is an extra, a truck stop where every customer orders two items. It was added with data files only, without changing a script:
+
+| Level | Customers | Patience | Target score | Annoyed limit | Regulars / office workers / truck drivers in 10 | Length | Rush |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 11 | 21 | 14 s | Rs 1050 | 3 | 0 / 0 / 10 | 100 s | last 40 s |
+
 "Customers" is the most that can come. Fewer arrive when the tables are full. Patience is for a regular before the rush. The target score is the money to earn.
 
 The levels get harder in a planned way. Levels 1 to 5 each teach one new thing: the basics, the paratha, the rush, office workers, then truck drivers. Levels 6 to 10 mix everything, with more customers and less patience each time. [The planning sheet](Docs/difficulty-curve.xlsx) has the reason for each step and the test results.
@@ -57,7 +63,7 @@ The numbers that decide how the game plays are in data files (ScriptableObjects)
 | --- | --- |
 | `Chai`, `Samosa`, `Paratha` | Name, picture, colour, cook time and price |
 | `Customers/Regular`, `OfficeWorker`, `TruckDriver` | Patience, order size, tip, eating time and shirt colour |
-| `Levels/Level1` to `Level10` | Length, money target, menu, which customers come and how often, customer patience, time between customers, the rush, the biggest tip, and how many annoyed customers lose the level |
+| `Levels/Level1` to `Level11` | Length, money target, menu, which customers come and how often, customer patience, time between customers, the rush, the biggest tip, and how many annoyed customers lose the level |
 | `LevelList` | Which levels are in the game, and their order |
 | `GameFeel` | Things shared by the whole game, such as walking speed, how long customers react, and how long messages stay |
 
