@@ -28,7 +28,7 @@ public static class AutoPlay
 
     // Quick to slow players. Mouse and touch take turns.
     private static readonly float[] Speeds = { 0.5f, 0.7f, 0.9f, 1.2f, 1.8f };
-    private static readonly Plan[] RecordingPlays = { new Plan("mouse", 3.2f, 1), new Plan("mouse", 0.75f, 1) };
+    private static readonly Plan[] RecordingPlays = { new Plan("mouse", 1.6f, 8), new Plan("mouse", 0.65f, 8) };
 
     private static GameManager game;
     private static Camera cam;

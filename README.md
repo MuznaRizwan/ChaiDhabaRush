@@ -4,7 +4,7 @@ A small time-management game made in Unity. Customers sit down at a roadside dha
 
 [Watch the recording](Docs/gameplay.mp4) . [One-page design](Docs/DESIGN.md) . [Playtests](Docs/PLAYTESTS.md) . [Designer numbers](Docs/DESIGNER_NUMBERS.md)
 
-![A round in progress](Docs/screenshot.png)
+![Level 8 with all three kinds of customer](Docs/screenshot.png)
 
 ## How to play
 
@@ -117,4 +117,4 @@ No test knows a level's own numbers, so you can rebalance a level without breaki
 
 ## About the recording
 
-The recording is from before the ten levels were added. It was played by the auto-player through the game's own mouse input. The pale dot is its pointer. It loses one round by being too slow, then presses Play again and wins.
+The recording was played by the auto-player through the game's own mouse input. The pale dot is its pointer. It picks level 8 on the start screen, loses by being too slow, then presses Try again and wins.
