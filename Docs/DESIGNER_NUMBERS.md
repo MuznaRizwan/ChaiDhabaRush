@@ -23,23 +23,47 @@ Every number that changes how the game plays or feels, and where to change it. C
 
 To make a new type, right-click in `Assets/Data/Customers` and choose Create > Chai Dhaba Rush > Customer Type. Then add it to a level's Customers list.
 
-## Each level: `Level1`
+## Each level: `Levels/Level1` to `Level10`
 
-| Number | Level 1 | Moved |
+| Level | Customers | Patience | Target score | Annoyed limit | Regulars / office workers / truck drivers in 10 | Length | Rush |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 11 | 22 s | Rs 200 | 5 | 10 / 0 / 0 | 60 s | none |
+| 2 | 15 | 21 s | Rs 340 | 5 | 10 / 0 / 0 | 75 s | none |
+| 3 | 20 | 20 s | Rs 480 | 4 | 10 / 0 / 0 | 90 s | last 30 s |
+| 4 | 21 | 19 s | Rs 560 | 4 | 8 / 2 / 0 | 90 s | last 30 s |
+| 5 | 22 | 18 s | Rs 620 | 4 | 8 / 0 / 2 | 90 s | last 30 s |
+| 6 | 23 | 18 s | Rs 700 | 3 | 7 / 1 / 2 | 90 s | last 35 s |
+| 7 | 27 | 17 s | Rs 820 | 3 | 6 / 2 / 2 | 100 s | last 35 s |
+| 8 | 29 | 17 s | Rs 950 | 3 | 5 / 2 / 3 | 100 s | last 40 s |
+| 9 | 33 | 16 s | Rs 1100 | 3 | 4 / 3 / 3 | 110 s | last 45 s |
+| 10 | 38 | 16 s | Rs 1250 | 3 | 4 / 3 / 3 | 120 s | last 50 s |
+
+| Level | Time between customers | Time between customers in the rush | Patience in the rush | Menu |
+| --- | --- | --- | --- | --- |
+| 1 | 5 s | - | - | chai, samosa |
+| 2 | 4.8 s | - | - | chai, samosa, paratha |
+| 3 | 4.6 s | 3.6 s | 16 s | chai, samosa, paratha |
+| 4 | 4.4 s | 3.2 s | 15 s | chai, samosa, paratha |
+| 5 | 4.4 s | 3 s | 14.5 s | chai, samosa, paratha |
+| 6 | 4.2 s | 3 s | 14 s | chai, samosa, paratha |
+| 7 | 4 s | 2.7 s | 13.5 s | chai, samosa, paratha |
+| 8 | 3.8 s | 2.6 s | 13 s | chai, samosa, paratha |
+| 9 | 3.7 s | 2.5 s | 13 s | chai, samosa, paratha |
+| 10 | 3.6 s | 2.4 s | 12.5 s | chai, samosa, paratha |
+
+These are also in each level file, but have the same value in all ten for now:
+
+| Number | Now | Moved |
 | --- | --- | --- |
-| Length of the level | 90 s | |
-| Money target | Rs 600 | |
-| Annoyed customers before you lose. The game draws one face at the top for each | 3 | |
-| Which items are on the menu | all three | |
-| Which customer types come, and how often | 8 regulars to 1 office worker and 1 truck driver | |
-| Customer patience | 16 s | |
 | First customer walks in after | 0.3 s | yes |
-| Time between customers | 3.8 s | |
 | No new customers in the last | 6 s | |
-| Rush starts when this much time is left | 35 s | |
-| Patience in the rush | 12 s | |
-| Time between customers in the rush | 2.2 s | |
 | Biggest tip | Rs 10 | |
+
+The game draws one annoyed face at the top for each annoyed customer a level allows. A rush of 0 seconds means the level has no rush.
+
+## The order of the levels: `LevelList`
+
+The game plays the levels in this order. To add one, copy a level file, change its numbers, and add it to this list.
 
 ## The whole game: `GameFeel`
 
@@ -67,7 +91,7 @@ These are the same in every level.
 | --- | --- | --- |
 | Tables | 4 | Each table is an object in the scene |
 | Tray places | 2 | Each place is an object in the scene |
-| Stations | 3 | Each station is an object in the scene |
+| Stations | 3 | Each station is an object in the scene. It only shows in levels that sell its item |
 
 ## Left in the scripts on purpose
 
@@ -78,10 +102,6 @@ These make the drawing and the input work. Changing them would not change the ba
 - How fast the shake, hop and pulse move, and how the patience bar blends its colours (`Customer`, `CookingStation`)
 - The width of the row of annoyed faces. More than 3 faces shrink to fit it (`Hud`)
 - Size of the label behind a pop-up message, and where messages appear (`FloatingText`, `GameManager`, `CookingStation`, `TraySlot`)
-
-## Still to come in Task 2
-
-- A list of levels, so the game knows which one comes next
 
 ## If a number is missing
 
