@@ -71,6 +71,19 @@ To add a level:
 
 The scripts hold no stand-in values for these. If a number the game cannot run without is empty, the level does not start, and the Console names the file and the number, for example `Level1: Money Target must be above 0.`
 
+## Run the tests
+
+1. In Unity, choose Window > General > Test Runner.
+2. Open the EditMode tab and press Run All.
+
+| Tests | What they check |
+| --- | --- |
+| `ScoringTests` | The tip shrinks with patience, each customer type multiplies it, and the pay adds up |
+| `PatienceTests` | Patience runs down only while waiting, and running out makes the customer leave angry |
+| `LevelLoadingTests` | All the levels load and are complete, and a missing number is reported by name |
+
+No test knows a level's own numbers, so you can rebalance a level without breaking one.
+
 ## Folders
 
 | Folder | What is in it |
@@ -82,6 +95,7 @@ The scripts hold no stand-in values for these. If a number the game cannot run w
 | `Assets/Scenes` | The level |
 | `Assets/Prefabs` | The customer and the floating text |
 | `Assets/Editor` | The auto-player used for testing and recording. It is not part of the game |
+| `Assets/Tests` | The edit mode tests. They are not part of the game either |
 
 ## How the code fits together
 
