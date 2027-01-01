@@ -64,3 +64,12 @@ Level 10 was lost several times on the way:
 During these tries the rush in level 10 was made a little gentler: 45 seconds instead of 50, a customer every 2.5 seconds instead of 2.4, and 13 seconds of patience instead of 12.5.
 
 After that, all ten levels were won. The three customer types felt different from each other.
+
+## Task 2: an outside playtester on levels 10 and 11
+
+| Level | Tries | Result | Money | Target | Left annoyed |
+| --- | --- | --- | --- | --- | --- |
+| 10 | "after 2 tries" | Won | Rs 1652 | Rs 1250 | 1 |
+| 11 | "1st try" | Won | Rs 1103 | Rs 1050 | 2 |
+
+Feedback: level 11 felt easier than level 10.
